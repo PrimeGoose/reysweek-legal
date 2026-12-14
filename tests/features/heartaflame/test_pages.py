@@ -28,7 +28,7 @@ class Pages(unittest.TestCase):
             self.assertNotIn("<script", html)
 
     def test_recovery_and_privacy(self):
-        for name, terms in {"support.html": ["Restore Purchases", "Rescan library", "one-time"],
-                            "privacy.html": ["StoreKit", "Deleting the app", "backups"]}.items():
+        for name, terms in {"support.html": ["Restore Purchases", "Rescan library", "one-time", "Sound effects", "Identify with Shazam", "Stats"],
+                            "privacy.html": ["StoreKit", "Deleting the app", "backups", "fingerprint", "Shazam", "30 days", "microphone"]}.items():
             for term in terms:
                 self.assertIn(term, (ROOT / name).read_text())
