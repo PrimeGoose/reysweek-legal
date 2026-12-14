@@ -16,19 +16,19 @@ class Links(HTMLParser):
 
 class Pages(unittest.TestCase):
     def test_local_links_and_contact(self):
-        for name in ("index.html", "privacy.html"):
+        for name in ("support.html", "privacy.html"):
             html = (ROOT / name).read_text()
             links = Links()
             links.feed(html)
             self.assertIn("https://www.instagram.com/reysweek/", links.urls)
-            self.assertIn("privacy.html" if name == "index.html" else "./", links.urls)
+            self.assertIn("privacy.html" if name == "support.html" else "support.html", links.urls)
             for url in links.urls:
                 if not url.startswith("https://"):
                     self.assertTrue((ROOT / url).exists(), url)
             self.assertNotIn("<script", html)
 
     def test_recovery_and_privacy(self):
-        for name, terms in {"index.html": ["Restore Purchases", "Rescan library", "one-time"],
+        for name, terms in {"support.html": ["Restore Purchases", "Rescan library", "one-time"],
                             "privacy.html": ["StoreKit", "Deleting the app", "backups"]}.items():
             for term in terms:
                 self.assertIn(term, (ROOT / name).read_text())
